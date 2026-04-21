@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Destinations – Fundisky Family</title>
+  <meta name="description" content="Explore luxury destinations the Fundisky Family can help you experience through our LLVC Diamond membership — Dubai, Dominican Republic, Cancún, Bahamas and more."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b2a; --navy2: #162236; --gold: #c9a84c;
+      --gold2: #e8c97a; --cream: #f8f4ee; --text: #1a1a2e;
+      --muted: #6b7280; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 5%; background: var(--navy); box-shadow: 0 2px 24px rgba(0,0,0,0.3); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+    .nav-logo .logo-fundisky { color: var(--gold); }
+    .nav-logo .logo-family { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.5rem 1.2rem; border-radius: 2px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--gold2); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: white; display: block; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--navy); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 5%; font-size: 2rem; color: white; cursor: pointer; background: none; border: none; }
+
+    .page-hero { background: var(--navy); padding: 9rem 5% 5rem; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    .page-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 80px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); }
+    .page-hero-inner { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; }
+    .page-hero-content { max-width: 580px; }
+    .page-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 1rem; }
+    .page-hero h1 em { font-style: italic; color: var(--gold); }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; font-weight: 300; }
+    .dest-count-badge { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); padding: 1.2rem 2rem; text-align: center; flex-shrink: 0; }
+    .dest-count-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .dest-count-badge .lbl { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+    .membership-notice { margin: 2rem 5% 0; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .membership-notice .mbadge { background: var(--gold); color: var(--navy); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; white-space: nowrap; flex-shrink: 0; }
+    .membership-notice p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .membership-notice strong { color: var(--navy); }
+
+    .filter-bar { background: var(--white); padding: 1.2rem 5%; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid rgba(201,168,76,0.15); position: sticky; top: 72px; z-index: 90; box-shadow: 0 2px 12px rgba(13,27,42,0.06); margin-top: 1.5rem; }
+    .filter-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-right: 0.5rem; }
+    .filter-btn { padding: 0.45rem 1.1rem; border: 1.5px solid #e2ddd6; background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--muted); transition: all 0.2s; border-radius: 2px; }
+    .filter-btn:hover { border-color: var(--gold); color: var(--navy); }
+    .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .filter-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+    .destinations-section { padding: 4rem 5% 6rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+
+    .dest-card { background: var(--white); overflow: hidden; transition: transform 0.35s, box-shadow 0.35s; cursor: pointer; display: flex; flex-direction: column; }
+    .dest-card:hover { transform: translateY(-10px); box-shadow: 0 28px 60px rgba(13,27,42,0.16); }
+    .dest-card.hidden { display: none; }
+    .card-img-wrap { position: relative; height: 240px; overflow: hidden; }
+    .card-img-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 5rem; transition: transform 0.5s ease; }
+    .dest-card:hover .card-img-bg { transform: scale(1.08); }
+
+    .bg-dubai   { background: linear-gradient(145deg, #0d2137 0%, #1a4a7a 60%, #c9a84c22 100%); }
+    .bg-dr      { background: linear-gradient(145deg, #0a3d2b 0%, #1a6b4a 60%, #2dd4bf22 100%); }
+    .bg-cancun  { background: linear-gradient(145deg, #3d1a00 0%, #b35c00 60%, #ffd70022 100%); }
+    .bg-bahamas { background: linear-gradient(145deg, #002d5c 0%, #0066cc 60%, #00ccff22 100%); }
+
+    .card-badge { position: absolute; top: 1rem; left: 1rem; background: rgba(13,27,42,0.85); backdrop-filter: blur(4px); color: var(--gold); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.8rem; font-weight: 600; }
+    .card-price { position: absolute; top: 1rem; right: 1rem; background: var(--gold); color: var(--navy); font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.7rem; }
+    .card-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .card-tag { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.65rem; background: rgba(201,168,76,0.1); color: #8a6f28; border-radius: 2px; font-weight: 500; }
+    .card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; line-height: 1.1; }
+    .card-country { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 1rem; }
+    .card-resorts-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.4rem; }
+    .card-resort-item { font-size: 0.78rem; color: var(--muted); padding: 0.15rem 0; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .card-resort-item:last-child { border-bottom: none; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(201,168,76,0.15); }
+    .card-nights { font-size: 0.78rem; color: var(--muted); }
+    .card-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; transition: color 0.2s, gap 0.2s; }
+    .card-link:hover { color: var(--gold); gap: 0.7rem; }
+
+    .dest-card.featured { grid-column: span 2; flex-direction: row; }
+    .dest-card.featured .card-img-wrap { height: auto; min-height: 280px; flex: 1; }
+    .dest-card.featured .card-body { flex: 1.2; padding: 2.5rem; }
+    .dest-card.featured .card-body h3 { font-size: 2.2rem; }
+    .featured-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(201,168,76,0.15); border: 1px solid var(--gold); color: var(--gold); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.8rem; margin-bottom: 1rem; font-weight: 600; }
+
+    .coming-soon-card { background: var(--navy); padding: 2.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 280px; border: 1px dashed rgba(201,168,76,0.3); }
+    .coming-soon-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .coming-soon-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.6rem; }
+    .coming-soon-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 220px; }
+
+    .empty-state { display: none; text-align: center; padding: 5rem 2rem; grid-column: 1/-1; }
+    .empty-state.show { display: block; }
+
+    .cta-banner { margin: 0 5% 5rem; background: var(--navy); padding: 3rem 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px); background-size: 50px 50px; }
+    .cta-banner > * { position: relative; z-index: 1; }
+    .cta-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 0.4rem; }
+    .cta-banner p { color: rgba(255,255,255,0.6); font-size: 0.9rem; max-width: 400px; line-height: 1.6; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s; display: inline-block; white-space: nowrap; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+
+    .disclaimer-banner { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); padding: 1.2rem 5%; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .disclaimer-banner strong { color: var(--navy); }
+
+    footer { background: var(--navy); padding: 3rem 5% 2rem; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.6; margin-top: 0.6rem; }
+    .footer-links h4 { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-disclaimer { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 600px; }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-icon { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+    @media (max-width: 900px) { .dest-card.featured { grid-column: span 1; flex-direction: column; } .dest-card.featured .card-img-wrap { height: 240px; } }
+    @media (max-width: 640px) { .nav-links { display: none; } .hamburger { display: flex; } .grid { grid-template-columns: 1fr; } .cta-banner { padding: 2rem; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html" class="active">Destinations</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Plan My Trip</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+    <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
+    <a href="about.html" onclick="closeMenu()">About Us</a>
+    <a href="contact.html" onclick="closeMenu()">Plan My Trip</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-content">
+        <div class="page-label">Where We Go</div>
+        <h1>Explore our<br/><em>luxury destinations.</em></h1>
+        <p>Every destination below is confirmed on our LLVC Diamond membership — real resorts, real pricing, no guesswork.</p>
+      </div>
+      <div class="dest-count-badge">
+        <div class="num" id="destCountNum">—</div>
+        <div class="lbl">Destinations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="membership-notice">
+    <div class="mbadge">Diamond Member</div>
+    <p><strong>All destinations below are confirmed on our LLVC Diamond membership.</strong> Service fees shown are from our actual contract — subject to availability and booking date.</p>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-btn active" data-filter="all" onclick="filterCards(this)">All</button>
+    <button class="filter-btn" data-filter="Beach" onclick="filterCards(this)">🏖 Beach</button>
+    <button class="filter-btn" data-filter="City" onclick="filterCards(this)">🌆 City</button>
+    <button class="filter-btn" data-filter="Family" onclick="filterCards(this)">👨‍👩‍👧 Family</button>
+    <button class="filter-btn" data-filter="Couples" onclick="filterCards(this)">💑 Couples</button>
+    <button class="filter-btn" data-filter="Luxury" onclick="filterCards(this)">✨ Luxury</button>
+    <button class="filter-btn" data-filter="Adventure" onclick="filterCards(this)">🧗 Adventure</button>
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+
+  <section class="destinations-section">
+    <div class="grid" id="destinationsGrid">
+      <div class="coming-soon-card" id="comingSoonCard">
+        <div class="icon">✦</div>
+        <h3>More coming soon</h3>
+        <p>We're always expanding. Have a dream destination? Ask us and we'll check availability.</p>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <div style="font-size:2.5rem;">🔍</div>
+        <p>No destinations match that filter yet — more are being added!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div>
+      <h3>Don't see your dream destination?</h3>
+      <p>Our LLVC membership covers 1,000,000+ locations worldwide. Send us a message and we'll check availability — no commitment required.</p>
+    </div>
+    <a href="contact.html" class="btn-primary">✈ Ask About a Destination</a>
+  </div>
+
+  <div class="disclaimer-banner">
+    <strong>Important notice:</strong> Fundisky Family is an <strong>independent LLVC member-based concierge</strong>. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and applicable terms. Service fees shown are based on our Diamond membership and are subject to change.
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+        <p>Member-based luxury travel concierge. We help you experience the world in style through our LLVC Diamond membership.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:travel@fundiskyfamily.com">travel@fundiskyfamily.com</a></li>
+          <li><a href="contact.html">Plan a trip →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Fundisky Family is an independent Lifestyle Luxury Vacation Club member-based concierge. We are not the official LLVC website or company. All stays subject to LLVC availability and terms. © 2025 Fundisky Family.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon">📷</a>
+        <a href="#" class="social-icon">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       DESTINATIONS DATABASE — edit here to add/remove destinations
+       ============================================================ */
+    const DESTINATIONS = [
+      {
+        slug: "dubai",
+        active: true,
+        featured: true,
+        name: "Dubai",
+        country: "United Arab Emirates",
+        flag: "🇦🇪",
+        emoji: "🌆",
+        tags: ["City", "Luxury", "Family"],
+        priceBand: "$$$",
+        nightsRecommended: "5–7",
+        badge: "⭐ Most Popular",
+        bgClass: "bg-dubai",
+        summary: "Home to Al Habtoor City and some of the world's most iconic luxury resorts. Experience the glittering skyline, desert safaris, and unmatched five-star hospitality.",
+        detailPage: "dubai.html",
+        llvcResorts: [
+          { name: "The Mirage at Al Habtoor Lifestyle Luxury Resort" },
+          { name: "Habtoor Palace Dubai" },
+          { name: "Metropolitan Hotel Dubai" },
+          { name: "V Hotel Dubai" },
+          { name: "Hilton Dubai Al Habtoor City" },
+          { name: "Habtoor Grand Resort" }
+        ]
+      },
+      {
+        slug: "dominican-republic",
+        active: true,
+        featured: false,
+        name: "Dominican Republic",
+        country: "Caribbean",
+        flag: "🇩🇴",
+        emoji: "🌴",
+        tags: ["Beach", "Family", "Couples"],
+        priceBand: "$$",
+        nightsRecommended: "4–6",
+        badge: null,
+        bgClass: "bg-dr",
+        summary: "Lifestyle Holidays Vacation Club in Puerto Plata and Cabarete — pristine beaches, VIP pools, and 20+ member restaurants all included.",
+        detailPage: "contact.html?destination=dominican-republic",
+        llvcResorts: [
+          { name: "Lifestyle Holidays Vacation Club – Puerto Plata" },
+          { name: "Lifestyle Holidays Vacation Club – Cabarete" }
+        ]
+      },
+      {
+        slug: "cancun",
+        active: true,
+        featured: false,
+        name: "Cancún",
+        country: "Mexico",
+        flag: "🇲🇽",
+        emoji: "🏖️",
+        tags: ["Beach", "Family", "Adventure"],
+        priceBand: "$$",
+        nightsRecommended: "4–5",
+        badge: null,
+        bgClass: "bg-cancun",
+        summary: "All Ritmo Resort & Waterpark, Grand Miramar, Grand Matlali, and Delfin PV — Cancún has outstanding LLVC options for every group type.",
+        detailPage: "contact.html?destination=cancun",
+        llvcResorts: [
+          { name: "All Ritmo Cancún Resort & Waterpark" },
+          { name: "Grand Miramar – Affiliated Resort" },
+          { name: "Grand Matlali – Affiliated Resort" },
+          { name: "Delfin PV Beach Resort" }
+        ]
+      },
+      {
+        slug: "bahamas",
+        active: true,
+        featured: false,
+        name: "Bahamas",
+        country: "Nassau, Bahamas",
+        flag: "🇧🇸",
+        emoji: "🏝️",
+        tags: ["Beach", "Couples", "Luxury"],
+        priceBand: "$$$",
+        nightsRecommended: "4–6",
+        badge: "Hidden Gem",
+        bgClass: "bg-bahamas",
+        summary: "The stunning Goldwynn Resort in Nassau — available to Diamond members at 20% off the Expedia rate. A beautiful Caribbean escape.",
+        detailPage: "contact.html?destination=bahamas",
+        llvcResorts: [
+          { name: "LLVC at Goldwynn Resort – Nassau" }
+        ]
+      }
+      /*
+       * ── TO ADD A NEW DESTINATION ──────────────────────────────
+       * Copy and paste this block above, fill in the details:
+       *
+       * ,{
+       *   slug: "your-slug",
+       *   active: true,
+       *   featured: false,
+       *   name: "Destination Name",
+       *   country: "Country",
+       *   flag: "🏳️",
+       *   emoji: "🌍",
+       *   tags: ["Beach", "Family"],
+       *   priceBand: "$$",
+       *   nightsRecommended: "4–6",
+       *   badge: null,
+       *   bgClass: "bg-dubai",
+       *   summary: "Short description here.",
+       *   detailPage: "contact.html?destination=your-slug",
+       *   llvcResorts: [{ name: "Resort Name Here" }]
+       * }
+       *
+       * To HIDE a destination without deleting it: set active: false
+       * ─────────────────────────────────────────────────────────
+       */
+    ];
+
+    /* ============================================================
+       PAGE LOGIC — no need to edit below this line
+       ============================================================ */
+    function openMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+      });
+    }, { threshold: 0.08 });
+
+    function buildGrid() {
+      const grid = document.getElementById('destinationsGrid');
+      const comingSoon = document.getElementById('comingSoonCard');
+      const active = DESTINATIONS.filter(d => d.active);
+
+      document.getElementById('destCountNum').textContent = active.length;
+      document.getElementById('filterCount').textContent = 'Showing all ' + active.length + ' destinations';
+
+      active.forEach(function(dest, i) {
+        const card = document.createElement('div');
+        card.className = 'dest-card' + (dest.featured ? ' featured' : '');
+        card.dataset.tags = dest.tags.join(',');
+
+        const tagsHtml = dest.tags.map(function(t) { return '<span class="card-tag">' + t + '</span>'; }).join('');
+        const badgeHtml = dest.badge ? '<div class="card-badge">' + dest.badge + '</div>' : '';
+        const featuredBadge = dest.featured ? '<div class="featured-badge">✦ Featured Destination</div>' : '';
+        const resortsList = dest.llvcResorts.slice(0, 3).map(function(r) {
+          return '<div class="card-resort-item">🏨 ' + r.name + '</div>';
+        }).join('');
+        const moreResorts = dest.llvcResorts.length > 3
+          ? '<div class="card-resort-item" style="color:var(--gold);font-size:0.75rem;">+' + (dest.llvcResorts.length - 3) + ' more resorts</div>'
+          : '';
+
+        card.innerHTML =
+          '<div class="card-img-wrap">' +
+            '<div class="card-img-bg ' + dest.bgClass + '">' + dest.emoji + '</div>' +
+            badgeHtml +
+            '<div class="card-price">' + dest.priceBand + '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            featuredBadge +
+            '<div class="card-tags">' + tagsHtml + '</div>' +
+            '<h3>' + dest.name + '</h3>' +
+            '<div class="card-country">' + dest.flag + ' ' + dest.country + '</div>' +
+            '<p class="card-desc">' + dest.summary + '</p>' +
+            '<div class="card-resorts-label">LLVC Resorts Available</div>' +
+            resortsList + moreResorts +
+            '<div class="card-footer">' +
+              '<span class="card-nights">🌙 ' + dest.nightsRecommended + ' nights recommended</span>' +
+              '<a href="' + dest.detailPage + '" class="card-link">' +
+                (dest.slug === 'dubai' ? 'View Details' : 'Request Trip') + ' →' +
+              '</a>' +
+            '</div>' +
+          '</div>';
+
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(32px)';
+        card.style.transition = 'opacity 0.55s ease ' + (i * 0.08) + 's, transform 0.55s ease ' + (i * 0.08) + 's';
+        grid.insertBefore(card, comingSoon);
+        revealObserver.observe(card);
+      });
+    }
+
+    function filterCards(btn) {
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      var cards = document.querySelectorAll('.dest-card');
+      var visible = 0;
+      cards.forEach(function(card) {
+        var match = filter === 'all' || (card.dataset.tags || '').includes(filter);
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      document.getElementById('filterCount').textContent =
+        filter === 'all'
+          ? 'Showing all ' + visible + ' destinations'
+          : 'Showing ' + visible + ' destination' + (visible !== 1 ? 's' : '') + ' tagged "' + filter + '"';
+      document.getElementById('emptyState').classList.toggle('show', visible === 0);
+    }
+
+    revealObserver.observe(document.getElementById('comingSoonCard'));
+    buildGrid();
+  </script>
+</body>
+</html>

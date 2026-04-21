@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fundisky Family – Luxury Travel Concierge</title>
+  <meta name="description" content="As LLVC members, the Fundisky Family helps you enjoy VIP-style luxury stays in Dubai, the Dominican Republic, and beyond."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET & BASE ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #162236;
+      --gold:   #c9a84c;
+      --gold2:  #e8c97a;
+      --cream:  #f8f4ee;
+      --text:   #1a1a2e;
+      --muted:  #6b7280;
+      --white:  #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-logo .logo-fundisky { color: var(--gold); }
+    .nav-logo .logo-family   { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold2); color: var(--navy) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: white; display: block; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: var(--navy); z-index: 99; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: white; text-decoration: none; font-size: 1.4rem;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 5%;
+      font-size: 2rem; color: white; cursor: pointer; background: none; border: none;
+    }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d2137 100%);
+    }
+    /* Decorative gold geometric lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(45deg, rgba(201,168,76,0.08) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(201,168,76,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.15) 0%, transparent 70%);
+    }
+    /* Floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.2), transparent);
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; top: -100px; right: -100px; animation-delay: 0s; }
+    .orb-2 { width: 300px; height: 300px; bottom: -50px; left: -50px; animation-delay: 3s; }
+    .orb-3 { width: 200px; height: 200px; top: 50%; left: 20%; animation-delay: 5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 780px; padding: 0 1.5rem;
+      animation: fadeUp 1s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.5s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: border-color 0.25s, color 0.25s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; } 50% { opacity: 1; }
+    }
+
+    /* ── SECTION COMMONS ────────────────────────────────── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.8rem; font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400; line-height: 1.2;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      line-height: 1.7; max-width: 520px;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── WHAT WE OFFER ──────────────────────────────────── */
+    .offers { background: var(--white); }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .offer-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      background: var(--white);
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+    .offer-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(13,27,42,0.1); border-color: var(--gold); }
+    .offer-card:hover::before { height: 100%; }
+    .offer-icon {
+      font-size: 2rem; margin-bottom: 1.2rem;
+      width: 56px; height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(201,168,76,0.1);
+      border-radius: 2px;
+    }
+    .offer-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.8rem;
+    }
+    .offer-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+    /* ── DESTINATIONS ───────────────────────────────────── */
+    .destinations-section { background: var(--cream); }
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .dest-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .dest-card:hover { transform: translateY(-8px); box-shadow: 0 24px 56px rgba(13,27,42,0.15); }
+    .dest-img {
+      width: 100%; height: 220px; object-fit: cover;
+      display: block; transition: transform 0.5s;
+      background: linear-gradient(135deg, #1a3a5c, #0d2137);
+      position: relative; overflow: hidden;
+    }
+    .dest-card:hover .dest-img-inner { transform: scale(1.05); }
+    .dest-img-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    /* Color overlays per destination */
+    .dest-dubai    { background: linear-gradient(135deg, #1a3a5c 0%, #c9a84c44 100%); }
+    .dest-dr       { background: linear-gradient(135deg, #0d4f3c 0%, #2d8a6244 100%); }
+    .dest-maldives { background: linear-gradient(135deg, #003d6b 0%, #0099cc44 100%); }
+    .dest-cancun   { background: linear-gradient(135deg, #4a1a6b 0%, #c9a84c44 100%); }
+    .dest-info { padding: 1.5rem; }
+    .dest-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .dest-tag {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.7rem;
+      background: rgba(201,168,76,0.12);
+      color: #8a6f28; border-radius: 2px; font-weight: 500;
+    }
+    .dest-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .dest-country { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; letter-spacing: 0.05em; }
+    .dest-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .dest-meta { display: flex; justify-content: space-between; align-items: center; }
+    .dest-price { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+    .dest-nights { font-size: 0.8rem; color: var(--muted); }
+    .dest-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--navy); text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .dest-link:hover { color: var(--gold); }
+    .destinations-cta { text-align: center; margin-top: 3rem; }
+
+    /* ── MEET THE FAMILY ────────────────────────────────── */
+    .family-section {
+      background: var(--navy);
+      display: flex; align-items: center;
+      gap: 4rem; flex-wrap: wrap;
+    }
+    .family-text { flex: 1; min-width: 280px; }
+    .family-text .section-title { color: var(--white); }
+    .family-text .section-sub { color: rgba(255,255,255,0.65); max-width: 480px; }
+    .family-visual {
+      flex: 1; min-width: 280px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .family-stat {
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 1.5rem; text-align: center;
+    }
+    .family-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300;
+      color: var(--gold); line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .family-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; }
+    .btn-outline-gold {
+      display: inline-block; margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── HOW IT WORKS TEASER ────────────────────────────── */
+    .process-teaser { background: var(--white); }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; position: relative;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute; top: 28px; left: 10%; right: 10%;
+      height: 1px; background: rgba(201,168,76,0.3);
+      z-index: 0;
+    }
+    .step {
+      text-align: center; padding: 0 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--navy); color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      border: 2px solid var(--gold);
+    }
+    .step h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .process-cta { text-align: center; margin-top: 3rem; }
+
+    /* ── DISCLAIMER BANNER ──────────────────────────────── */
+    .disclaimer-banner {
+      background: rgba(201,168,76,0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 5%;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .disclaimer-banner strong { color: var(--navy); }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 3rem 5% 2rem;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.6; }
+    .footer-links h4 {
+      color: var(--gold); font-size: 0.75rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.9rem; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-disclaimer {
+      font-size: 0.75rem; color: rgba(255,255,255,0.35);
+      line-height: 1.6; max-width: 600px;
+    }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-icon {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.9rem; transition: all 0.2s; border-radius: 2px;
+    }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 5%; }
+      .steps-row::before { display: none; }
+      .family-section { padding: 4rem 5%; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ──────────────────────────────────────────── -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Plan My Trip</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+    <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
+    <a href="about.html" onclick="closeMenu()">About Us</a>
+    <a href="contact.html" onclick="closeMenu()">Plan My Trip</a>
+  </div>
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">LLVC Member Concierge</div>
+      <h1>Luxury vacations,<br/><em>powered by membership.</em></h1>
+      <p>We are the Fundisky Family. As Lifestyle Luxury Vacation Club members, we help you experience VIP-style stays in Dubai and beyond — without the guesswork.</p>
+      <div class="hero-buttons">
+        <a href="contact.html" class="btn-primary">Plan Your Trip</a>
+        <a href="how-it-works.html" class="btn-secondary">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ── WHAT WE OFFER ───────────────────────────────────── -->
+  <section class="offers">
+    <div class="section-header">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">What we offer</h2>
+      <p class="section-sub">We handle every detail so your only job is to enjoy the experience.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon">🏨</div>
+        <h3>LLVC Member-Stay Access</h3>
+        <p>We use our Lifestyle Luxury Vacation Club membership to request your stay at LLVC-affiliated resorts, within official LLVC membership rules.</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🗺️</div>
+        <h3>Trip Planning & Itinerary</h3>
+        <p>We customize your full schedule — restaurants, excursions, transfers, and daily activities tailored to your group and preferences.</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">👨‍👩‍👧‍👦</div>
+        <h3>Family & Group Trips</h3>
+        <p>Designed for families, friend groups, and community members who want a seamless, VIP-quality vacation experience together.</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">✈️</div>
+        <h3>Full Concierge Support</h3>
+        <p>From your first question to your return home, we're your dedicated point of contact — answering questions and solving any hiccups along the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED DESTINATIONS ──────────────────────────── -->
+  <section class="destinations-section">
+    <div class="section-header">
+      <div class="section-label">Where We Go</div>
+      <h2 class="section-title">Featured destinations</h2>
+      <p class="section-sub">A curated selection of the luxury destinations we can help you experience.</p>
+    </div>
+    <div class="destinations-grid">
+
+      <div class="dest-card">
+        <div class="dest-img dest-dubai">
+          <div class="dest-img-inner">🌆</div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-tags">
+            <span class="dest-tag">City</span>
+            <span class="dest-tag">Luxury</span>
+            <span class="dest-tag">Family</span>
+          </div>
+          <h3>Dubai</h3>
+          <div class="dest-country">🇦🇪 United Arab Emirates</div>
+          <p class="dest-desc">Al Habtoor City, Habtoor Palace, V Hotel, and more — six LLVC resorts in one of the world's most spectacular cities.</p>
+          <div class="dest-meta">
+            <span class="dest-price">$$$</span>
+            <span class="dest-nights">5–7 nights</span>
+          </div>
+          <a href="dubai.html" class="dest-link">View details →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img dest-dr">
+          <div class="dest-img-inner">🌴</div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-tags">
+            <span class="dest-tag">Beach</span>
+            <span class="dest-tag">Family</span>
+            <span class="dest-tag">Couples</span>
+          </div>
+          <h3>Dominican Republic</h3>
+          <div class="dest-country">🇩🇴 Caribbean</div>
+          <p class="dest-desc">Lifestyle Holidays Vacation Club in Puerto Plata and Cabarete — pristine beaches, VIP pools, and 20+ restaurants included.</p>
+          <div class="dest-meta">
+            <span class="dest-price">$$</span>
+            <span class="dest-nights">4–6 nights</span>
+          </div>
+          <a href="destinations.html" class="dest-link">View details →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img dest-cancun">
+          <div class="dest-img-inner">🏖️</div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-tags">
+            <span class="dest-tag">Beach</span>
+            <span class="dest-tag">Family</span>
+            <span class="dest-tag">Adventure</span>
+          </div>
+          <h3>Cancún</h3>
+          <div class="dest-country">🇲🇽 Mexico</div>
+          <p class="dest-desc">All Ritmo Resort & Waterpark, Grand Miramar, and Grand Matlali — Cancún has options for every group type through our LLVC membership.</p>
+          <div class="dest-meta">
+            <span class="dest-price">$$</span>
+            <span class="dest-nights">4–5 nights</span>
+          </div>
+          <a href="destinations.html" class="dest-link">View details →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img" style="background:linear-gradient(145deg,#002d5c 0%,#0066cc 60%,#00ccff22 100%);">
+          <div class="dest-img-inner">🏝️</div>
+        </div>
+        <div class="dest-info">
+          <div class="dest-tags">
+            <span class="dest-tag">Beach</span>
+            <span class="dest-tag">Couples</span>
+            <span class="dest-tag">Luxury</span>
+          </div>
+          <h3>Bahamas</h3>
+          <div class="dest-country">🇧🇸 Nassau, Bahamas</div>
+          <p class="dest-desc">The stunning Goldwynn Resort in Nassau — available to Diamond members at 20% off the Expedia rate. A hidden Caribbean gem.</p>
+          <div class="dest-meta">
+            <span class="dest-price">$$$</span>
+            <span class="dest-nights">4–6 nights</span>
+          </div>
+          <a href="destinations.html" class="dest-link">View details →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="destinations-cta">
+      <a href="destinations.html" class="btn-primary">View All Destinations</a>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS TEASER ────────────────────────────── -->
+  <section class="process-teaser">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">Simple. Personal. Luxury.</h2>
+      <p class="section-sub" style="margin:0 auto;">Four easy steps from dream to departure.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Tell us your plan</h4>
+        <p>Share your dates, destination, group size, and budget preferences.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>We design your trip</h4>
+        <p>We propose LLVC-based stays, flights, and activity suggestions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Confirm & pay our fee</h4>
+        <p>You pay our planning concierge fee and we finalize all details.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>We request your stay</h4>
+        <p>We use our LLVC membership to book and send your confirmation.</p>
+      </div>
+    </div>
+    <div class="process-cta">
+      <a href="how-it-works.html" class="btn-primary">Learn More</a>
+    </div>
+  </section>
+
+  <!-- ── MEET THE FAMILY ────────────────────────────────── -->
+  <section class="family-section">
+    <div class="family-text">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Meet the<br/>Fundisky Family</h2>
+      <p class="section-sub">We're a family of nine — two parents and seven siblings — united by a love of travel and a desire to help our community experience the world in style. Our LLVC membership opened doors we never expected, and now we want to open them for you too.</p>
+      <a href="about.html" class="btn-outline-gold">Our Story →</a>
+    </div>
+    <div class="family-visual">
+      <div class="family-stat">
+        <div class="family-stat-num">9</div>
+        <div class="family-stat-label">Family Members</div>
+      </div>
+      <div class="family-stat">
+        <div class="family-stat-num">10+</div>
+        <div class="family-stat-label">Destinations</div>
+      </div>
+      <div class="family-stat">
+        <div class="family-stat-num">LLVC</div>
+        <div class="family-stat-label">Member Status</div>
+      </div>
+      <div class="family-stat">
+        <div class="family-stat-num">VIP</div>
+        <div class="family-stat-label">Concierge Care</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DISCLAIMER ─────────────────────────────────────── -->
+  <div class="disclaimer-banner">
+    <strong>Important notice:</strong> Fundisky Family is an <strong>independent LLVC member-based concierge</strong>. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and applicable terms. Benefits may vary by membership level.
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+        <p>Member-based luxury travel concierge. We help you experience the world in style through our LLVC membership.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:travel@fundiskyfamily.com">travel@fundiskyfamily.com</a></li>
+          <li><a href="contact.html">Plan a trip →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Fundisky Family is an independent Lifestyle Luxury Vacation Club member-based concierge. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and terms. © 2025 Fundisky Family.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── JAVASCRIPT ──────────────────────────────────────── -->
+  <script>
+    /* ── Mobile menu ── */
+    function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    /* ── Navbar scroll effect ── */
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

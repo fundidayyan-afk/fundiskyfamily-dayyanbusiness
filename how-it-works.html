@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How It Works – Fundisky Family</title>
+  <meta name="description" content="Learn how the Fundisky Family helps you plan a luxury vacation through our LLVC membership — step by step."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:  #0d1b2a;
+      --navy2: #162236;
+      --gold:  #c9a84c;
+      --gold2: #e8c97a;
+      --cream: #f8f4ee;
+      --text:  #1a1a2e;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 5%; background: var(--navy); box-shadow: 0 2px 24px rgba(0,0,0,0.3); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+    .nav-logo .logo-fundisky { color: var(--gold); }
+    .nav-logo .logo-family   { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.5rem 1.2rem; border-radius: 2px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--gold2); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: white; display: block; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--navy); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 5%; font-size: 2rem; color: white; cursor: pointer; background: none; border: none; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--navy); padding: 9rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+      background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .page-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 1rem; }
+    .page-hero h1 em { font-style: italic; color: var(--gold); }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; font-weight: 300; }
+
+    /* ── SHARED ── */
+    section { padding: 5rem 5%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.2; color: var(--navy); margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 540px; }
+    .centered { text-align: center; }
+    .centered .section-sub { margin: 0 auto; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s, box-shadow 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+
+    /* ── STEPS SECTION ── */
+    .steps-section { background: var(--white); }
+    .steps-container { max-width: 860px; margin: 0 auto; }
+
+    .step-block {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 2.5rem;
+      margin-bottom: 0;
+      position: relative;
+    }
+    /* Vertical connector line between steps */
+    .step-block:not(:last-child) .step-left::after {
+      content: '';
+      position: absolute;
+      left: 39px;
+      top: 80px;
+      bottom: -2rem;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.4), rgba(201,168,76,0.1));
+    }
+    .step-left {
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 0.2rem; position: relative;
+    }
+    .step-circle {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--navy); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative; z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step-block:hover .step-circle { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(201,168,76,0.1); }
+    .step-num-text { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--gold); line-height: 1; }
+    .step-right { padding: 0 0 4rem 0; }
+    .step-tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .step-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.8rem; line-height: 1.2;
+    }
+    .step-right p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 0.8rem; }
+    .step-right p:last-of-type { margin-bottom: 0; }
+    .step-details {
+      margin-top: 1.2rem;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.2rem;
+    }
+    .step-detail-item {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      margin-bottom: 0.5rem; font-size: 0.88rem; color: var(--text);
+    }
+    .step-detail-item:last-child { margin-bottom: 0; }
+    .step-detail-item::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ── TIMELINE OVERVIEW ── */
+    .timeline-section { background: var(--navy); }
+    .timeline-section .section-title { color: var(--white); }
+    .timeline-section .section-sub { color: rgba(255,255,255,0.6); }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px; background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.15);
+      margin-top: 3rem;
+    }
+    .timeline-item { background: var(--navy); padding: 2rem 1.5rem; transition: background 0.3s; }
+    .timeline-item:hover { background: var(--navy2); }
+    .timeline-day { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .timeline-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 0.5rem; }
+    .timeline-item p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    /* ── IMPORTANT NOTES ── */
+    .notes-section { background: var(--cream); }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .note-card {
+      background: var(--white);
+      padding: 1.8rem;
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .note-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,27,42,0.08); }
+    .note-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .note-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .note-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── FAQ ── */
+    .faq-section { background: var(--white); }
+    .faq-container { max-width: 720px; margin: 3rem auto 0; }
+    .faq-item { border-bottom: 1px solid rgba(201,168,76,0.2); }
+    .faq-question {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 1.4rem 0; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+    }
+    .faq-question span:first-child { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy); font-weight: 600; text-align: left; }
+    .faq-icon { color: var(--gold); font-size: 1.4rem; flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p { padding: 0 0 1.4rem; font-size: 0.92rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+      text-align: center; padding: 6rem 5%;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+    .cta-section .section-title { color: var(--white); margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.65); font-size: 1rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer-banner { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); padding: 1.2rem 5%; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .disclaimer-banner strong { color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 3rem 5% 2rem; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem; }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.6; }
+    .footer-links h4 { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-disclaimer { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 600px; }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-icon { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .step-block { grid-template-columns: 56px 1fr; gap: 0 1.2rem; }
+      .step-circle { width: 52px; height: 52px; }
+      .step-block:not(:last-child) .step-left::after { left: 27px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="how-it-works.html" class="active">How It Works</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Plan My Trip</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+    <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
+    <a href="about.html" onclick="closeMenu()">About Us</a>
+    <a href="contact.html" onclick="closeMenu()">Plan My Trip</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-label">The Process</div>
+      <h1>Simple steps to your<br/><em>luxury vacation.</em></h1>
+      <p>From your first message to your hotel check-in — here's exactly how working with the Fundisky Family looks, and what you can expect at every stage.</p>
+    </div>
+  </div>
+
+  <!-- ── 4 STEPS ── -->
+  <section class="steps-section">
+    <div style="text-align:center; margin-bottom:4rem;">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Four steps from dream to departure</h2>
+      <p class="section-sub" style="margin:0 auto;">We keep things personal, transparent, and straightforward — no hidden steps, no surprises.</p>
+    </div>
+
+    <div class="steps-container">
+
+      <!-- STEP 1 -->
+      <div class="step-block" data-step="1">
+        <div class="step-left">
+          <div class="step-circle"><span class="step-num-text">1</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-tag">Step One</span>
+          <h3>Tell us your plan</h3>
+          <p>Fill in our trip request form (or message us directly) with the basics: your destination wishlist, travel dates, number of travelers and ages, and your estimated total budget.</p>
+          <p>Don't worry if you don't have everything figured out — we can help you decide. The more detail you share, the better we can tailor your experience.</p>
+          <div class="step-details">
+            <div class="step-detail-item">Preferred destination and travel dates</div>
+            <div class="step-detail-item">Number of adults and children (with ages)</div>
+            <div class="step-detail-item">Estimated total budget for the trip</div>
+            <div class="step-detail-item">Any special occasions, interests, or requirements</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-block" data-step="2">
+        <div class="step-left">
+          <div class="step-circle"><span class="step-num-text">2</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-tag">Step Two</span>
+          <h3>We design your trip</h3>
+          <p>Within 24–48 hours, we put together a personalized trip proposal. This includes LLVC-based stay options (subject to availability), suggested flight windows, and a day-by-day activity outline tailored to your group.</p>
+          <p>We'll also let you know our concierge/planning fee at this stage — clearly and upfront, with no hidden costs.</p>
+          <div class="step-details">
+            <div class="step-detail-item">LLVC-affiliated resort options checked for availability</div>
+            <div class="step-detail-item">Day-by-day itinerary draft with activities and dining ideas</div>
+            <div class="step-detail-item">Suggested flight windows and transfer options</div>
+            <div class="step-detail-item">Our concierge fee presented clearly and upfront</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-block" data-step="3">
+        <div class="step-left">
+          <div class="step-circle"><span class="step-num-text">3</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-tag">Step Three</span>
+          <h3>Confirm and pay our fee</h3>
+          <p>Once you're happy with the proposal and ready to move forward, you pay our planning and concierge fee. This is what covers our time designing, coordinating, and managing your trip.</p>
+          <p>Note: our planning fee is separate from your travel costs (flights, personal spending, etc.). We'll be transparent about what's included and what isn't.</p>
+          <div class="step-details">
+            <div class="step-detail-item">Confirm the itinerary and any final adjustments</div>
+            <div class="step-detail-item">Pay the concierge/planning fee to lock in your trip</div>
+            <div class="step-detail-item">Payment via card or bank transfer (Stripe/PayPal coming soon)</div>
+            <div class="step-detail-item">Receive a written confirmation of your booking details</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-block" data-step="4">
+        <div class="step-left">
+          <div class="step-circle"><span class="step-num-text">4</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-tag">Step Four</span>
+          <h3>We request your stay through LLVC</h3>
+          <p>With your fee paid and all details confirmed, we use our LLVC membership to submit your reservation request to the club. Once LLVC approves the booking, we send you the full confirmation details.</p>
+          <p>We stay in touch throughout — before departure, during your trip, and until you're safely home. You'll always have a direct line to us.</p>
+          <div class="step-details">
+            <div class="step-detail-item">We submit your stay request through our LLVC membership</div>
+            <div class="step-detail-item">You receive full confirmation once LLVC approves</div>
+            <div class="step-detail-item">Pre-departure briefing with all vouchers and info</div>
+            <div class="step-detail-item">On-call support throughout your trip</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TIMELINE ── -->
+  <section class="timeline-section">
+    <div class="centered">
+      <div class="section-label">Typical Timeline</div>
+      <h2 class="section-title" style="color:var(--white);">From first message<br/>to boarding pass</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6); margin:0 auto;">Here's a rough idea of how long each stage typically takes.</p>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-item">
+        <div class="timeline-day">Day 1</div>
+        <h4>You submit your request</h4>
+        <p>Fill in the form or send us a message with your trip details.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-day">Day 1–3</div>
+        <h4>We send your proposal</h4>
+        <p>We review availability and send back a personalized trip plan.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-day">Day 3–5</div>
+        <h4>Confirmation & payment</h4>
+        <p>You review the proposal, confirm details, and pay our planning fee.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-day">Day 5–10</div>
+        <h4>LLVC booking submitted</h4>
+        <p>We submit your stay through LLVC and await their confirmation.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-day">1–2 weeks out</div>
+        <h4>Pre-departure briefing</h4>
+        <p>We send all documents, vouchers, and a full trip guide.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-day">Departure</div>
+        <h4>Enjoy your trip! ✈</h4>
+        <p>We're available by WhatsApp throughout your entire vacation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IMPORTANT NOTES ── -->
+  <section class="notes-section">
+    <div class="centered" style="margin-bottom:0;">
+      <div class="section-label">Transparency First</div>
+      <h2 class="section-title">Important things to know</h2>
+      <p class="section-sub" style="margin:0 auto;">We believe in being 100% honest about how this works. Please read these before booking.</p>
+    </div>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-icon">🏢</div>
+        <h4>We are independent members</h4>
+        <p>Fundisky Family is an independent LLVC member-based concierge. We are not the official Lifestyle Luxury Vacation Club company or website, and we do not represent them.</p>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📅</div>
+        <h4>Stays subject to LLVC availability</h4>
+        <p>All accommodation requests go through LLVC's own availability system. We cannot guarantee a specific property or date — we request on your behalf and LLVC must approve.</p>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">⭐</div>
+        <h4>Benefits depend on our membership level</h4>
+        <p>The perks and amenities available (VIP check-in, transfers, etc.) depend on our current LLVC membership level and may change over time as benefits are updated.</p>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">💳</div>
+        <h4>Our fee ≠ your travel costs</h4>
+        <p>Our concierge/planning fee covers our time and service. It is separate from flights, personal spending, upgrades, or any costs you incur directly during your trip.</p>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <h4>No private contract details shared</h4>
+        <p>We cannot share the specific terms of our LLVC membership agreement. What we can share is how the process works and what our guests have typically experienced.</p>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">🤝</div>
+        <h4>Honesty is everything to us</h4>
+        <p>If something isn't possible or available, we'll tell you immediately. We'd rather lose a booking than overpromise. Our family's reputation means everything to us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="faq-section">
+    <div class="centered">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub" style="margin:0 auto;">Still have questions? These are the ones we hear most often.</p>
+    </div>
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How much does your concierge fee cost?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Our fee varies depending on the complexity of the trip, group size, and destination. We present the exact amount clearly in your proposal — before you commit to anything. There are no hidden fees or surprise charges.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you book flights too?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We provide flight suggestions (airlines, windows, rough price ranges) as part of your itinerary, but you book flights directly. This keeps costs transparent and gives you full control over your travel insurance and preferences.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What if LLVC doesn't approve my stay?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>In the rare case that LLVC cannot accommodate your request for your specific dates or property, we will work with you immediately to find an alternative — either a different LLVC property, different dates, or a full refund of our fee if no suitable option exists.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How far in advance should I book?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We recommend reaching out at least 6–8 weeks before your intended travel date for the best availability. Peak seasons (summer, winter holidays) book up faster — 3–4 months ahead is ideal for those periods.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I travel as a solo traveler or is this only for groups?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely — we work with solo travelers, couples, families, and large groups. The process is the same regardless of size. We'll tailor the itinerary and accommodations to suit however many people are in your party.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What destinations can you help with?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Currently our most popular destinations are Dubai, the Dominican Republic, Maldives, and Cancún. However, LLVC has affiliated properties in many other locations. Reach out with your dream destination and we'll check what's available for you.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="section-label" style="color:var(--gold);">Ready?</div>
+    <h2 class="section-title">Start planning your trip today</h2>
+    <p>Send us your details and we'll have a personalized proposal in your inbox within 24–48 hours.</p>
+    <a href="contact.html" class="btn-primary">✈ Plan My Trip</a>
+  </section>
+
+  <!-- ── DISCLAIMER ── -->
+  <div class="disclaimer-banner">
+    <strong>Important notice:</strong> Fundisky Family is an <strong>independent LLVC member-based concierge</strong>. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and applicable terms.
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+        <p>Member-based luxury travel concierge. We help you experience the world in style through our LLVC membership.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:travel@fundiskyfamily.com">travel@fundiskyfamily.com</a></li>
+          <li><a href="contact.html">Plan a trip →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Fundisky Family is an independent Lifestyle Luxury Vacation Club member-based concierge. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and terms. © 2025 Fundisky Family.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Mobile menu ── */
+    function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    /* ── FAQ accordion ── */
+    function toggleFaq(btn) {
+      var item = btn.parentNode;
+      var isOpen = item.classList.contains('open');
+
+      /* Close all open items first */
+      var allItems = document.getElementsByClassName('faq-item');
+      for (var i = 0; i < allItems.length; i++) {
+        allItems[i].classList.remove('open');
+      }
+
+      /* If it wasn't already open, open it now */
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+  </script>
+</body>
+</html>

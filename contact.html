@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plan Your Trip – Fundisky Family</title>
+  <meta name="description" content="Fill out our trip request form and the Fundisky Family will design your perfect luxury vacation through our LLVC membership."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:  #0d1b2a;
+      --navy2: #162236;
+      --gold:  #c9a84c;
+      --gold2: #e8c97a;
+      --cream: #f8f4ee;
+      --text:  #1a1a2e;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --error: #c0392b;
+      --success: #1a6b3c;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: var(--navy);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+    .nav-logo .logo-fundisky { color: var(--gold); }
+    .nav-logo .logo-family   { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.5rem 1.2rem; border-radius: 2px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--gold2); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: white; display: block; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--navy); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 5%; font-size: 2rem; color: white; cursor: pointer; background: none; border: none; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--navy);
+      padding: 9rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .page-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 1rem; }
+    .page-hero h1 em { font-style: italic; color: var(--gold); }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; font-weight: 300; }
+
+    /* ── MAIN LAYOUT ── */
+    .contact-layout {
+      max-width: 1100px; margin: 0 auto;
+      padding: 4rem 5% 6rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 4rem; align-items: start;
+    }
+
+    /* ── FORM ── */
+    .form-card {
+      background: var(--white);
+      padding: 3rem;
+      box-shadow: 0 4px 40px rgba(13,27,42,0.08);
+      border-top: 3px solid var(--gold);
+    }
+    .form-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.4rem;
+    }
+    .form-card > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .form-group label {
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--navy);
+    }
+    .form-group label .req { color: var(--gold); margin-left: 2px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #e2ddd6;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+      border-radius: 0;
+      appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+      background: var(--white);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #b0a898; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea { border-color: var(--error); }
+    .error-msg { font-size: 0.78rem; color: var(--error); margin-top: 0.2rem; display: none; }
+    .form-group.has-error .error-msg { display: block; }
+
+    .form-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .form-divider span { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; white-space: nowrap; }
+    .form-divider::before,
+    .form-divider::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.25); }
+
+    /* Budget slider */
+    .budget-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .budget-btn {
+      padding: 0.6rem 0.2rem;
+      border: 1.5px solid #e2ddd6;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+      text-align: center; transition: all 0.2s;
+    }
+    .budget-btn:hover { border-color: var(--gold); color: var(--navy); }
+    .budget-btn.active { border-color: var(--gold); background: var(--gold); color: var(--navy); font-weight: 600; }
+
+    /* Traveler counter */
+    .traveler-counter { display: flex; align-items: center; gap: 1rem; }
+    .counter-btn {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold); background: none;
+      color: var(--gold); font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .counter-btn:hover { background: var(--gold); color: var(--navy); }
+    .counter-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600;
+      color: var(--navy); min-width: 2rem; text-align: center;
+    }
+    .counter-label { font-size: 0.85rem; color: var(--muted); }
+
+    .submit-btn {
+      width: 100%; padding: 1.1rem;
+      background: var(--navy); color: var(--white);
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-top: 1.5rem;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .submit-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      background: #f0faf5;
+      border: 1.5px solid var(--success);
+      padding: 2rem; text-align: center; margin-top: 1.5rem;
+    }
+    .success-msg.show { display: block; }
+    .success-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--success); margin-bottom: 0.4rem; }
+    .success-msg p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .info-card {
+      background: var(--white);
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(13,27,42,0.06);
+    }
+    .info-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .info-item { display: flex; gap: 0.8rem; margin-bottom: 1rem; align-items: flex-start; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .info-item strong { color: var(--navy); display: block; font-size: 0.85rem; margin-bottom: 0.2rem; }
+
+    .notice-card {
+      background: var(--navy);
+      padding: 2rem;
+    }
+    .notice-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 1rem; }
+    .notice-card p { font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    .notice-card p + p { margin-top: 0.7rem; }
+
+    .contact-direct { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3); padding: 1.5rem; }
+    .contact-direct h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.8rem; }
+    .contact-direct a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 0.4rem; }
+    .contact-direct a:hover { text-decoration: underline; }
+    .contact-direct p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 3rem 5% 2rem; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem; }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.6; }
+    .footer-links h4 { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-disclaimer { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 600px; }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-icon { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 2rem 1.5rem; }
+      .budget-options { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Plan My Trip</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+    <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
+    <a href="about.html" onclick="closeMenu()">About Us</a>
+    <a href="contact.html" onclick="closeMenu()">Plan My Trip</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-label">Trip Request</div>
+      <h1>Let's plan your<br/><em>dream trip.</em></h1>
+      <p>Fill in the form below and we'll get back to you within 24–48 hours with a personalized proposal tailored to your group and budget.</p>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="contact-layout">
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2>Trip Request Form</h2>
+      <p>Fields marked with <span style="color:var(--gold)">★</span> are required. Everything else helps us build a better proposal for you.</p>
+
+      <form id="tripForm" novalidate>
+
+        <!-- Personal Info -->
+        <div class="form-divider"><span>Your Info</span></div>
+
+        <div class="form-row">
+          <div class="form-group" id="group-name">
+            <label>Full Name <span class="req">★</span></label>
+            <input type="text" id="field-name" placeholder="e.g. Sarah Johnson" autocomplete="name"/>
+            <span class="error-msg">Please enter your full name.</span>
+          </div>
+          <div class="form-group" id="group-email">
+            <label>Email Address <span class="req">★</span></label>
+            <input type="email" id="field-email" placeholder="you@example.com" autocomplete="email"/>
+            <span class="error-msg">Please enter a valid email.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="field-phone" placeholder="+1 (555) 000-0000" autocomplete="tel"/>
+        </div>
+
+        <!-- Trip Details -->
+        <div class="form-divider"><span>Trip Details</span></div>
+
+        <div class="form-group" id="group-destination">
+          <label>Preferred Destination <span class="req">★</span></label>
+          <select id="field-destination">
+            <option value="" disabled selected>Select a destination…</option>
+            <option value="dubai">🇦🇪 Dubai, UAE</option>
+            <option value="dominican-republic">🇩🇴 Dominican Republic</option>
+            <option value="cancun">🇲🇽 Cancún, Mexico</option>
+            <option value="bahamas">🇧🇸 Bahamas (Nassau)</option>
+            <option value="other">✈️ Other / Not sure yet</option>
+          </select>
+          <span class="error-msg">Please select a destination.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Month / Dates</label>
+            <input type="text" id="field-dates" placeholder="e.g. July 2025 or Jul 10–17"/>
+          </div>
+          <div class="form-group">
+            <label>Trip Length</label>
+            <select id="field-length">
+              <option value="" disabled selected>Select…</option>
+              <option value="3-4">3–4 nights</option>
+              <option value="5-7">5–7 nights</option>
+              <option value="8-10">8–10 nights</option>
+              <option value="10+">10+ nights</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Travelers -->
+        <div class="form-divider"><span>Travelers</span></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Adults (18+)</label>
+            <div class="traveler-counter">
+              <button type="button" class="counter-btn" onclick="changeCount('adults', -1)">−</button>
+              <span class="counter-display" id="adults-count">2</span>
+              <span class="counter-label">adults</span>
+              <button type="button" class="counter-btn" onclick="changeCount('adults', 1)">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Children (under 18)</label>
+            <div class="traveler-counter">
+              <button type="button" class="counter-btn" onclick="changeCount('children', -1)">−</button>
+              <span class="counter-display" id="children-count">0</span>
+              <span class="counter-label">children</span>
+              <button type="button" class="counter-btn" onclick="changeCount('children', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="group-ages" style="display:none;">
+          <label>Children's Ages</label>
+          <input type="text" id="field-ages" placeholder="e.g. 4, 7, 12"/>
+        </div>
+
+        <!-- Budget -->
+        <div class="form-divider"><span>Estimated Budget</span></div>
+
+        <div class="form-group">
+          <label>Total budget for the trip <span class="req">★</span></label>
+          <div class="budget-options">
+            <button type="button" class="budget-btn" data-value="under-3k" onclick="selectBudget(this)">Under $3K</button>
+            <button type="button" class="budget-btn" data-value="3k-6k" onclick="selectBudget(this)">$3K – $6K</button>
+            <button type="button" class="budget-btn" data-value="6k-10k" onclick="selectBudget(this)">$6K – $10K</button>
+            <button type="button" class="budget-btn" data-value="10k+" onclick="selectBudget(this)">$10K+</button>
+          </div>
+          <input type="hidden" id="field-budget"/>
+          <span class="error-msg" id="budget-error" style="display:none; color:var(--error); font-size:0.78rem; margin-top:0.3rem;">Please select a budget range.</span>
+        </div>
+
+        <!-- Dream Trip -->
+        <div class="form-divider"><span>Your Dream Trip</span></div>
+
+        <div class="form-group">
+          <label>Tell us about your dream trip</label>
+          <textarea id="field-message" placeholder="What kind of experience are you looking for? Any special occasions (anniversary, birthday, honeymoon)? Activities you love? Dietary needs? The more you share, the better we can tailor your trip!"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Trip Type</label>
+          <select id="field-type">
+            <option value="" disabled selected>Select…</option>
+            <option value="family">Family vacation</option>
+            <option value="couples">Couples / Romantic</option>
+            <option value="friends">Friends group</option>
+            <option value="solo">Solo travel</option>
+            <option value="community">Community group</option>
+          </select>
+        </div>
+
+        <!-- How did you hear -->
+        <div class="form-group">
+          <label>How did you hear about us?</label>
+          <select id="field-referral">
+            <option value="" disabled selected>Select…</option>
+            <option value="instagram">Instagram</option>
+            <option value="friend">Friend or family referral</option>
+            <option value="google">Google search</option>
+            <option value="community">Community / Word of mouth</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span id="btn-text">✈ Send My Trip Request</span>
+        </button>
+
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">🎉</div>
+        <h3>Your request is on its way!</h3>
+        <p>Thank you for reaching out. The Fundisky Family will review your trip details and get back to you within <strong>24–48 hours</strong> with a personalized proposal.<br/><br/>Keep an eye on your inbox — and feel free to WhatsApp us if you have urgent questions!</p>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="info-card">
+        <h3>What happens next?</h3>
+        <div class="info-item">
+          <div class="info-icon">📋</div>
+          <p><strong>We review your request</strong>We go through your details and check LLVC availability for your dates and destination.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📩</div>
+          <p><strong>We send a proposal</strong>Within 24–48 hours you'll receive a personalized trip proposal with options and our concierge fee.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✅</div>
+          <p><strong>You confirm & pay</strong>Once you're happy, you pay our planning fee and we begin the booking process through LLVC.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🏨</div>
+          <p><strong>We finalize everything</strong>We request your stay through our membership and send your confirmation once approved.</p>
+        </div>
+      </div>
+
+      <div class="contact-direct">
+        <h3>Prefer to reach out directly?</h3>
+        <a href="mailto:travel@fundiskyfamily.com">📧 travel@fundiskyfamily.com</a>
+        <a href="https://wa.me/" target="_blank">💬 WhatsApp us</a>
+        <p>We typically respond within a few hours during business days.</p>
+      </div>
+
+      <div class="notice-card">
+        <h3>⚠ Important to know</h3>
+        <p>We are independent LLVC members — not the official Lifestyle Luxury Vacation Club company.</p>
+        <p>All stays are subject to LLVC availability and membership rules. Exact benefits depend on our membership level and may change over time.</p>
+        <p>Our planning/concierge fee is separate from the cost of your travel (flights, transfers, etc.).</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+        <p>Member-based luxury travel concierge. We help you experience the world in style through our LLVC membership.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:travel@fundiskyfamily.com">travel@fundiskyfamily.com</a></li>
+          <li><a href="contact.html">Plan a trip →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Fundisky Family is an independent Lifestyle Luxury Vacation Club member-based concierge. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and terms. © 2025 Fundisky Family.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+    /* ── Mobile menu ── */
+    function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    /* ── Traveler counters ── */
+    var adultCount    = 2;
+    var childrenCount = 0;
+
+    function changeCount(type, delta) {
+      if (type === 'adults') {
+        adultCount = adultCount + delta;
+        if (adultCount < 1) { adultCount = 1; }
+        document.getElementById('adults-count').textContent = adultCount;
+      } else {
+        childrenCount = childrenCount + delta;
+        if (childrenCount < 0) { childrenCount = 0; }
+        document.getElementById('children-count').textContent = childrenCount;
+        if (childrenCount > 0) {
+          document.getElementById('group-ages').style.display = 'flex';
+        } else {
+          document.getElementById('group-ages').style.display = 'none';
+        }
+      }
+    }
+
+    /* ── Budget selector ── */
+    var selectedBudget = '';
+
+    function selectBudget(btn) {
+      var buttons = document.getElementsByClassName('budget-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+      selectedBudget = btn.getAttribute('data-value');
+      document.getElementById('field-budget').value = selectedBudget;
+      document.getElementById('budget-error').style.display = 'none';
+    }
+
+    /* ── Form validation & submission ── */
+    document.getElementById('tripForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var valid = true;
+
+      // Name
+      var nameVal   = document.getElementById('field-name').value.trim();
+      var groupName = document.getElementById('group-name');
+      if (!nameVal) {
+        groupName.classList.add('has-error');
+        valid = false;
+      } else {
+        groupName.classList.remove('has-error');
+      }
+
+      // Email
+      var emailVal   = document.getElementById('field-email').value.trim();
+      var groupEmail = document.getElementById('group-email');
+      var emailOk    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+      if (!emailOk) {
+        groupEmail.classList.add('has-error');
+        valid = false;
+      } else {
+        groupEmail.classList.remove('has-error');
+      }
+
+      // Destination
+      var destVal   = document.getElementById('field-destination').value;
+      var groupDest = document.getElementById('group-destination');
+      if (!destVal) {
+        groupDest.classList.add('has-error');
+        valid = false;
+      } else {
+        groupDest.classList.remove('has-error');
+      }
+
+      // Budget
+      if (!selectedBudget) {
+        document.getElementById('budget-error').style.display = 'block';
+        valid = false;
+      }
+
+      if (!valid) {
+        var firstError = document.querySelector('.has-error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      // Submit
+      var submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      document.getElementById('btn-text').textContent = 'Sending...';
+
+      setTimeout(function() {
+        document.getElementById('tripForm').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+        var msgTop = document.getElementById('successMsg').offsetTop - 100;
+        window.scrollTo({ top: msgTop, behavior: 'smooth' });
+      }, 1500);
+    });
+
+    /* ── Live validation on blur ── */
+    document.getElementById('field-name').addEventListener('blur', function() {
+      var g = document.getElementById('group-name');
+      if (!this.value.trim()) {
+        g.classList.add('has-error');
+      } else {
+        g.classList.remove('has-error');
+      }
+    });
+
+    document.getElementById('field-email').addEventListener('blur', function() {
+      var g = document.getElementById('group-email');
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value.trim());
+      if (!ok) {
+        g.classList.add('has-error');
+      } else {
+        g.classList.remove('has-error');
+      }
+    });
+
+    document.getElementById('field-destination').addEventListener('change', function() {
+      var g = document.getElementById('group-destination');
+      if (this.value) {
+        g.classList.remove('has-error');
+      }
+    });
+  </script>

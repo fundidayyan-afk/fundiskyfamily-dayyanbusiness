@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Fundisky Family</title>
+  <meta name="description" content="Meet the Fundisky Family — nine siblings and parents who turned their LLVC membership into a luxury travel concierge to help their community see the world."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:  #0d1b2a;
+      --navy2: #162236;
+      --gold:  #c9a84c;
+      --gold2: #e8c97a;
+      --cream: #f8f4ee;
+      --text:  #1a1a2e;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 5%; background: var(--navy); box-shadow: 0 2px 24px rgba(0,0,0,0.3); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+    .nav-logo .logo-fundisky { color: var(--gold); }
+    .nav-logo .logo-family   { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.5rem 1.2rem; border-radius: 2px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--gold2); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: white; display: block; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--navy); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 5%; font-size: 2rem; color: white; cursor: pointer; background: none; border: none; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--navy); padding: 9rem 5% 6rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Decorative large numeral */
+    .page-hero::after {
+      content: '9';
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(10rem, 22vw, 18rem);
+      font-weight: 700; color: rgba(201,168,76,0.06);
+      line-height: 1; user-select: none; pointer-events: none;
+    }
+    .hero-wave {
+      position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+      background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .page-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 1.2rem; }
+    .page-hero h1 em { font-style: italic; color: var(--gold); }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1.05rem; line-height: 1.85; font-weight: 300; max-width: 560px; }
+
+    /* ── SHARED ── */
+    .section-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.2; color: var(--navy); margin-bottom: 1rem; }
+    .divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 1.8rem; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s, box-shadow 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+    .btn-outline { background: transparent; color: var(--navy); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--navy); display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    /* ── INTRO SPLIT ── */
+    .intro-section {
+      padding: 6rem 5%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+      background: var(--white);
+    }
+    .intro-visual {
+      position: relative;
+    }
+    .family-card-big {
+      background: var(--navy);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .family-card-big::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold2), var(--gold));
+    }
+    .family-emoji-row { font-size: 2.2rem; letter-spacing: 0.3rem; margin-bottom: 2rem; }
+    .family-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; font-style: italic;
+      color: var(--white); line-height: 1.5; margin-bottom: 1.5rem;
+    }
+    .family-quote span { color: var(--gold); }
+    .quote-author { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    /* Floating stat chips */
+    .stat-chip {
+      position: absolute;
+      background: var(--gold); color: var(--navy);
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .chip-1 { bottom: -1.5rem; right: -1.5rem; }
+    .chip-2 { top: -1.2rem; right: 2rem; background: var(--cream); color: var(--navy); border: 1px solid rgba(201,168,76,0.3); }
+    .intro-text p { color: var(--muted); font-size: 0.96rem; line-height: 1.85; margin-bottom: 1.2rem; }
+    .intro-text p:last-of-type { margin-bottom: 0; }
+
+    /* ── FAMILY MEMBERS ── */
+    .family-section { padding: 6rem 5%; background: var(--cream); }
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .member-card {
+      background: var(--white);
+      padding: 1.8rem 1.4rem; text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+    .member-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(13,27,42,0.1); border-color: var(--gold); }
+    .member-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--navy); border: 2px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1rem;
+      transition: border-color 0.3s;
+    }
+    .member-card:hover .member-avatar { border-color: var(--gold); }
+    .member-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: 0.2rem; }
+    .member-role { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.6rem; }
+    .member-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    /* Highlight card for the lead sibling */
+    .member-card.lead { border-bottom: 3px solid var(--gold); background: var(--navy); }
+    .member-card.lead h4 { color: var(--white); }
+    .member-card.lead .member-desc { color: rgba(255,255,255,0.55); }
+    .member-card.lead .member-avatar { background: rgba(201,168,76,0.15); border-color: var(--gold); }
+
+    /* ── OUR STORY TIMELINE ── */
+    .story-section { padding: 6rem 5%; background: var(--white); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; margin-top: 3rem; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1)); }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot { position: absolute; left: -2.55rem; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--cream); }
+    .timeline-year { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.3rem; }
+    .timeline-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .timeline-item p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+    .story-body p { color: var(--muted); font-size: 0.95rem; line-height: 1.85; margin-bottom: 1.2rem; }
+    .story-body p:last-child { margin-bottom: 2rem; }
+
+    /* ── VALUES ── */
+    .values-section { padding: 6rem 5%; background: var(--navy); }
+    .values-section .section-title { color: var(--white); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: rgba(201,168,76,0.12); margin-top: 3rem; border: 1px solid rgba(201,168,76,0.12); }
+    .value-block { background: var(--navy); padding: 2.5rem 2rem; transition: background 0.3s; }
+    .value-block:hover { background: var(--navy2); }
+    .value-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .value-block h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 0.6rem; }
+    .value-block p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* ── THE LEAD SIBLING SPOTLIGHT ── */
+    .spotlight-section {
+      padding: 6rem 5%; background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .spotlight-card {
+      background: var(--navy); padding: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .spotlight-card::after {
+      content: ''; position: absolute;
+      bottom: -40px; right: -40px;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.15), transparent);
+    }
+    .spotlight-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(201,168,76,0.15); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin-bottom: 1.5rem;
+    }
+    .spotlight-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--white); font-weight: 600; margin-bottom: 0.3rem; }
+    .spotlight-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .spotlight-card p { color: rgba(255,255,255,0.6); font-size: 0.88rem; line-height: 1.75; margin-bottom: 1rem; }
+    .spotlight-card p:last-child { margin-bottom: 0; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .skill-chip { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; }
+    .spotlight-text .section-title { margin-bottom: 1rem; }
+    .spotlight-text p { color: var(--muted); font-size: 0.95rem; line-height: 1.85; margin-bottom: 1.1rem; }
+    .spotlight-text p:last-child { margin-bottom: 0; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--gold); padding: 3rem 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem; text-align: center;
+    }
+    .stat-item .num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--navy); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-item .lbl { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(13,27,42,0.65); font-weight: 600; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+      text-align: center; padding: 6rem 5%; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(45deg, rgba(201,168,76,0.06) 1px, transparent 1px), linear-gradient(-45deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+    .cta-section .section-title { color: var(--white); margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-outline-gold { background: transparent; color: var(--gold); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--gold); display: inline-block; transition: all 0.2s; }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer-banner { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); padding: 1.2rem 5%; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .disclaimer-banner strong { color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 3rem 5% 2rem; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem; }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 260px; line-height: 1.6; }
+    .footer-links h4 { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-disclaimer { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 600px; }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-icon { width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .intro-section { grid-template-columns: 1fr; gap: 3rem; }
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .spotlight-section { grid-template-columns: 1fr; gap: 3rem; }
+      .chip-1, .chip-2 { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .family-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Plan My Trip</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+    <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
+    <a href="about.html" onclick="closeMenu()">About Us</a>
+    <a href="contact.html" onclick="closeMenu()">Plan My Trip</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-label">Who We Are</div>
+      <h1>We are the<br/><em>Fundisky Family.</em></h1>
+      <p>Nine people — two parents and seven siblings — united by a love of travel, a desire to help others, and an LLVC membership that opened doors we never expected. This is our story.</p>
+    </div>
+    <div class="hero-wave"></div>
+  </div>
+
+  <!-- ── INTRO SPLIT ── -->
+  <section class="intro-section">
+    <div class="intro-visual">
+      <div class="family-card-big">
+        <div class="family-emoji-row">👨‍👩‍👧‍👦 ✈️ 🌍</div>
+        <div class="family-quote">
+          "We didn't set out to build a business. We just wanted to <span>share something beautiful</span> with the people around us."
+        </div>
+        <div class="quote-author">— The Fundisky Family</div>
+      </div>
+      <div class="stat-chip chip-1">9 Family Members</div>
+      <div class="stat-chip chip-2">✦ Est. 2024</div>
+    </div>
+    <div class="intro-text">
+      <div class="section-label">Our Story</div>
+      <div class="divider"></div>
+      <h2 class="section-title">A family that travels together</h2>
+      <p>The Fundisky Family is exactly what it sounds like — a real family, living real lives, who discovered something remarkable through their Lifestyle Luxury Vacation Club membership. What started as a personal way to travel more and stay better quickly became something bigger: a way to help the people we love do the same.</p>
+      <p>We're not a travel agency. We're not a corporation. We're a family of nine who figured out how to make luxury travel accessible, and we want to bring our community along for the ride. Every trip we help plan is personal to us — because every traveler we work with is part of our extended family.</p>
+      <p>From our first LLVC stay to our first client trip, the mission has stayed the same: give people access to experiences they didn't think were within reach, and take care of every detail so they can simply enjoy the moment.</p>
+    </div>
+  </section>
+
+  <!-- ── FAMILY MEMBERS ── */
+  <section class="family-section">
+    <div class="section-label">The Team</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Meet the family</h2>
+    <p style="color:var(--muted); font-size:0.95rem; max-width:520px; line-height:1.7;">Every trip we plan has at least one of us behind it. Here's who we are.</p>
+
+    <div class="family-grid">
+
+      <!-- Lead sibling — highlighted -->
+      <div class="member-card lead">
+        <div class="member-avatar">👨‍💻</div>
+        <h4>The Planner</h4>
+        <div class="member-role">Lead Concierge & Data</div>
+        <p class="member-desc">Economics & Data Science + Physics student. Runs trip planning, pricing analysis, and client coordination.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">👩‍💼</div>
+        <h4>The Organizer</h4>
+        <div class="member-role">Operations</div>
+        <p class="member-desc">Keeps the family running on schedule. Handles booking confirmations and client follow-ups.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">🎨</div>
+        <h4>The Creative</h4>
+        <div class="member-role">Branding & Social</div>
+        <p class="member-desc">Manages Instagram, photography, and the visual identity of Fundisky Family.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">🗣️</div>
+        <h4>The Connector</h4>
+        <div class="member-role">Community & Outreach</div>
+        <p class="member-desc">The face of the business in the community. Brings in new families and builds relationships.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">🔍</div>
+        <h4>The Researcher</h4>
+        <div class="member-role">Destinations & Itineraries</div>
+        <p class="member-desc">Digs deep into every destination to build detailed, memorable day-by-day itineraries.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">🤝</div>
+        <h4>The Ambassador</h4>
+        <div class="member-role">Client Relations</div>
+        <p class="member-desc">Makes every client feel at home. Follows up, checks in, and ensures everyone's experience is seamless from start to finish.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">⭐</div>
+        <h4>The Youngest</h4>
+        <div class="member-role">Quality Tester 😄</div>
+        <p class="member-desc">Our most honest critic. If a destination doesn't pass the family test, it doesn't make the list.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">👨‍👧</div>
+        <h4>Dad</h4>
+        <div class="member-role">Co-Founder & LLVC Member</div>
+        <p class="member-desc">One of the two LLVC members whose vision and membership made every trip — and this entire business — possible.</p>
+      </div>
+
+      <div class="member-card">
+        <div class="member-avatar">👩‍👧</div>
+        <h4>Mom</h4>
+        <div class="member-role">Co-Founder & LLVC Member</div>
+        <p class="member-desc">The heart of the family and the other half of the LLVC membership. Her warmth and care set the standard for how we treat every client.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="num">9</div><div class="lbl">Family Members</div></div>
+    <div class="stat-item"><div class="num">6+</div><div class="lbl">Destinations</div></div>
+    <div class="stat-item"><div class="num">24h</div><div class="lbl">Response Time</div></div>
+    <div class="stat-item"><div class="num">100%</div><div class="lbl">Family-Run</div></div>
+  </div>
+
+  <!-- ── OUR STORY TIMELINE ── -->
+  <section class="story-section">
+    <div class="story-grid">
+      <div>
+        <div class="section-label">How It Started</div>
+        <div class="divider"></div>
+        <h2 class="section-title">From a family membership to a family mission</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">The Beginning</div>
+            <h4>Discovering LLVC</h4>
+            <p>Our parents joined the Lifestyle Luxury Vacation Club as a way to give the family better travel experiences. The first stay was a revelation — luxury that felt genuinely accessible.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">First Family Trip</div>
+            <h4>Dubai — Al Habtoor City</h4>
+            <p>Our first LLVC-booked family trip to Dubai. Nine of us, one incredible hotel complex, and a week that changed how we thought about what travel could look like.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">The Idea</div>
+            <h4>"Why can't others do this too?"</h4>
+            <p>Friends and community members kept asking how we managed such beautiful trips. The answer was always the same — and slowly, the idea of helping others access the same thing began to form.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Fundisky Family Launches</div>
+            <h4>Opening to the community</h4>
+            <p>We formalized the concierge service, built this website, and began officially helping families, couples, and groups plan their dream trips through our LLVC membership.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Today & Beyond</div>
+            <h4>Growing, one trip at a time</h4>
+            <p>Every trip we plan adds to our experience and expands what we can offer. We're just getting started — and we'd love for your family to be part of our story.</p>
+          </div>
+        </div>
+      </div>
+      <div class="story-body">
+        <div class="section-label">Our Why</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Why we do this</h2>
+        <p>Luxury travel has always felt like it belonged to a different world — one that required either a massive budget or connections most people don't have. Our LLVC membership showed us that wasn't true. With the right access and the right planning, extraordinary experiences are within reach for real families.</p>
+        <p>That realization felt too good to keep to ourselves. We've seen what a well-planned trip does for a family — the memories it creates, the bonds it strengthens, the way it broadens perspective for kids and adults alike. We want to be the reason more families get to experience that.</p>
+        <p>We also believe that working with people you trust makes everything better. We're not a call center or a booking engine. When you work with us, you're working directly with a family that has personally experienced the places we recommend and genuinely cares about getting it right for you.</p>
+        <p>This business is our way of combining what we love — travel, family, and helping people — into something real and purposeful. We hope it shows in every trip we plan.</p>
+        <a href="contact.html" class="btn-primary" style="margin-top:0.5rem;">Plan a Trip With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPOTLIGHT: LEAD SIBLING ── -->
+  <section class="spotlight-section">
+    <div class="spotlight-card">
+      <div class="spotlight-avatar">👨‍💻</div>
+      <div class="spotlight-name">The Lead Planner</div>
+      <div class="spotlight-title">Concierge Lead · Economics & Data Science · Physics</div>
+      <p>As a sophomore double-majoring in Economics and Data Science, with a second major in Physics, I bring an analytical approach to every trip we plan. I handle client intake, data-driven pricing research, itinerary building, and coordination with LLVC.</p>
+      <p>Travel planning is more than logistics to me — it's about understanding what a family needs, modeling the best options, and delivering something that exceeds expectations. Every proposal I send has been thought through carefully.</p>
+      <div class="skill-chips">
+        <span class="skill-chip">Data Analysis</span>
+        <span class="skill-chip">Economics</span>
+        <span class="skill-chip">Trip Planning</span>
+        <span class="skill-chip">Client Relations</span>
+        <span class="skill-chip">LLVC Coordination</span>
+      </div>
+    </div>
+    <div class="spotlight-text">
+      <div class="section-label">A Note From Us</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Built by a student, powered by a family</h2>
+      <p>I started this at 22 years old — a college sophomore who saw an opportunity to turn a family membership into something meaningful for our community. It didn't feel like a big leap; it felt like the obvious next step after seeing what our trips had done for our family.</p>
+      <p>My background in Economics and Data Science means I approach trip planning the way I'd approach any problem: gather the right information, model the options, and find the best outcome for the specific situation. No two families are the same, and no two trips should be either.</p>
+      <p>What I'm most proud of isn't the website or the business — it's the fact that this is genuinely a family effort. Every person in our family brings something different to the table, and that's what makes what we offer real. You're not getting a corporate package. You're getting the combined care, experience, and attention of nine people who want your trip to be perfect.</p>
+      <a href="contact.html" class="btn-outline" style="margin-top:0.5rem;">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- ── VALUES ── -->
+  <section class="values-section">
+    <div class="section-label" style="color:var(--gold);">What We Stand For</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Our values</h2>
+    <div class="values-grid">
+      <div class="value-block">
+        <div class="value-icon">🤝</div>
+        <h4>Honesty First</h4>
+        <p>We tell you exactly what we can and can't do. If something isn't possible, you'll know immediately — no overpromising, ever.</p>
+      </div>
+      <div class="value-block">
+        <div class="value-icon">👨‍👩‍👧‍👦</div>
+        <h4>Family at the Core</h4>
+        <p>This business was built for families, by a family. Every trip we plan is treated like we're sending our own relatives.</p>
+      </div>
+      <div class="value-block">
+        <div class="value-icon">✨</div>
+        <h4>Genuine Luxury</h4>
+        <p>We don't cut corners. If a destination or stay doesn't meet our own standards, we won't recommend it to you.</p>
+      </div>
+      <div class="value-block">
+        <div class="value-icon">📊</div>
+        <h4>Data-Driven Planning</h4>
+        <p>We research every detail — pricing, availability, timing, logistics — so your trip is built on facts, not guesswork.</p>
+      </div>
+      <div class="value-block">
+        <div class="value-icon">🌍</div>
+        <h4>Community First</h4>
+        <p>We started this to help the people around us. Our community will always be the heart of what we do.</p>
+      </div>
+      <div class="value-block">
+        <div class="value-icon">💬</div>
+        <h4>Always Reachable</h4>
+        <p>You have a direct line to us — not a ticketing system. Real people, real responses, real care from start to finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="section-label" style="color:var(--gold);">Ready?</div>
+    <h2 class="section-title">Let's plan your family's next adventure</h2>
+    <p>Tell us where you want to go and we'll take care of the rest. No pressure, no commitment — just a conversation.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn-primary">✈ Plan My Trip</a>
+      <a href="destinations.html" class="btn-outline-gold">Browse Destinations</a>
+    </div>
+  </section>
+
+  <!-- ── DISCLAIMER ── -->
+  <div class="disclaimer-banner">
+    <strong>Important notice:</strong> Fundisky Family is an <strong>independent LLVC member-based concierge</strong>. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and applicable terms.
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-fundisky">Fundisky</span><span class="logo-family">Family</span></a>
+        <p>Member-based luxury travel concierge. We help you experience the world in style through our LLVC membership.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:travel@fundiskyfamily.com">travel@fundiskyfamily.com</a></li>
+          <li><a href="contact.html">Plan a trip →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Fundisky Family is an independent Lifestyle Luxury Vacation Club member-based concierge. We are not the official Lifestyle Luxury Vacation Club website or company. All stays are subject to LLVC availability, membership rules, and terms. © 2025 Fundisky Family.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+  </script>
+</body>
+</html>
